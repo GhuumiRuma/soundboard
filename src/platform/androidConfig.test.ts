@@ -168,6 +168,13 @@ describe('Android data origin', () => {
   });
 });
 
+describe('Android debugging', () => {
+  it('does not expose the WebView to remote debugging unless a test build asks for it', () => {
+    expect(config.android?.webContentsDebuggingEnabled).toBe(false);
+    expect(workflow()).not.toContain('CAPACITOR_WEBVIEW_DEBUG');
+  });
+});
+
 describe('Android emulator check', () => {
   const smoke = () => read('.github/workflows/android-smoke.yml');
 

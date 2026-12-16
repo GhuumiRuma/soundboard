@@ -15,8 +15,9 @@ const config: CapacitorConfig = {
     hostname: 'localhost',
   },
   android: {
-    // Lets you inspect the app from desktop Chrome (chrome://inspect) when it misbehaves.
-    webContentsDebuggingEnabled: true,
+    // Off in shipped builds, so no other app or computer can inspect the WebView. To inspect a test build from
+    // desktop Chrome (chrome://inspect), sync it with CAPACITOR_WEBVIEW_DEBUG=1.
+    webContentsDebuggingEnabled: process.env.CAPACITOR_WEBVIEW_DEBUG === '1',
   },
   plugins: {
     // Its page asks for the full screen (viewport-fit=cover). Saying so up front keeps the layout from
